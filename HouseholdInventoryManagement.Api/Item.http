@@ -1,0 +1,23 @@
+GET http://localhost:5070/items
+
+### 
+GET http://localhost:5070/items/39
+
+### 
+POST http://localhost:5070/items
+Content-Type: application/json
+
+{
+    "name" : "NieuwItem 1"
+}
+
+### 
+PUT http://localhost:5070/items/39
+Content-Type: application/json
+
+{
+    "name" : "Aangepast Item"
+}
+
+###
+DELETE http://localhost:5070/items/40

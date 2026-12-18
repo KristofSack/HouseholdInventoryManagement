@@ -41,8 +41,29 @@ public static class ItemEndpoints
 
         });
 
+        app.MapPut($"{ITEM_ENDPOINT}/{{id}}", (int id, HouseholdInventoryContext householdInventory, SaveItemDto item) =>
+        {
+            var itemToUpdate = householdInventory.Items.Find(id); 
+            
+            if (itemToUpdate is null) return Results.NotFound();
 
+            itemToUpdate.Name = item.Name;
+
+            householdInventory.SaveChanges();
+
+            return Results.Ok(itemToUpdate);
+        });
         
+        app.MapDelete($"{ITEM_ENDPOINT}/{{id}}", (int id, HouseholdInventoryContext householdInventory) =>
+        {
+            var item = householdInventory.Items.Find(id);
+            if (item is null) return Results.NotFound();
+
+            householdInventory.Items.Remove(item);
+            householdInventory.SaveChanges();
+            return Results.NoContent();
+        });
+
     } 
 
 }
