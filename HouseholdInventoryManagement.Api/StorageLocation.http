@@ -1,0 +1,42 @@
+
+### STORAGE LOCATION
+GET http://localhost:5070/storage-locations
+
+###
+GET http://localhost:5070/storage-locations/5
+
+###
+POST http://localhost:5070/storage-locations
+Content-Type: application/json
+
+{
+    "name": "Kast 2",
+    "parentLocationId": null
+}
+
+###
+PUT http://localhost:5070/storage-locations/2
+Content-Type: application/json
+
+{
+    "name": "Kast 2 Updated",
+    "parentLocationId": 1
+}
+
+###
+DELETE http://localhost:5070/storage-locations/4
+
+
+### ITEMS
+GET http://localhost:5070/items
+
+### 
+GET http://localhost:5070/items/39
+
+### 
+POST http://localhost:5070/items
+Content-Type: application/json
+
+{
+    "name" : "NieuwItem 1"
+}
