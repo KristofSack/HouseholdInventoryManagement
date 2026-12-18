@@ -2,6 +2,8 @@
 using HouseholdInventoryManagement.Api.Data;
 using HouseholdInventoryManagement.Api.Dtos.Item;
 using HouseholdInventoryManagement.Api.Models;
+using Microsoft.AspNetCore.Http.Features;
+using Microsoft.EntityFrameworkCore;
 
 namespace HouseholdInventoryManagement.Api.Endpoints;
 
@@ -13,54 +15,52 @@ public static class ItemEndpoints
 
     public static void MapItemEndpoints(this WebApplication app)
     {
-        app.MapGet(ITEM_ENDPOINT, (HouseholdInventoryContext householdInventory) =>
+        app.MapGet(ITEM_ENDPOINT, async (HouseholdInventoryContext householdInventory) =>
         {
-            var returnItems = householdInventory.Items.Select(i => new ItemDto(Id: i.Id, Name: i.Name));
+            var returnItems = await householdInventory.Items.Select(i => new ItemDto(Id: i.Id, Name: i.Name)).AsNoTracking().ToListAsync();
             return (returnItems is null) ? Results.NotFound() : Results.Ok(returnItems);
         });
 
-        app.MapGet($"{ITEM_ENDPOINT}/{{id}}", (int id, HouseholdInventoryContext householdInventory) =>
+        app.MapGet($"{ITEM_ENDPOINT}/{{id}}", async (int id, HouseholdInventoryContext householdInventory) =>
         {
-            var dbItem = householdInventory.Items.Find(id);
+            var dbItem = await householdInventory.Items.FindAsync(id);
             if (dbItem is null) return Results.NotFound();
 
             var returnItem = new ItemDto(Id: dbItem.Id, Name: dbItem.Name);
             return Results.Ok(returnItem);
         }).WithName(GET_ITEM_BY_ID_ENDPOINT);
 
-        app.MapPost(ITEM_ENDPOINT, (SaveItemDto newItem, HouseholdInventoryContext householdInventory) =>
+        app.MapPost(ITEM_ENDPOINT, async (SaveItemDto newItem, HouseholdInventoryContext householdInventory) =>
         {
             var newDbItem = new Item() {Name = newItem.Name};
-            householdInventory.Items.Add(newDbItem);
+            await householdInventory.Items.AddAsync(newDbItem);
             
             
             //DONT FORGET TO SAVE THE CHANGES!
-            householdInventory.SaveChanges();
+            await householdInventory.SaveChangesAsync();
 
             return Results.CreatedAtRoute(GET_ITEM_BY_ID_ENDPOINT, new { id = newDbItem.Id },newDbItem);
 
         });
 
-        app.MapPut($"{ITEM_ENDPOINT}/{{id}}", (int id, HouseholdInventoryContext householdInventory, SaveItemDto item) =>
+        app.MapPut($"{ITEM_ENDPOINT}/{{id}}", async (int id, HouseholdInventoryContext householdInventory, SaveItemDto item) =>
         {
-            var itemToUpdate = householdInventory.Items.Find(id); 
-            
-            if (itemToUpdate is null) return Results.NotFound();
+            //Select (all) the items with the specifc id
+            //ExecuteUpdate updates all the items which the 'where' condition matches
+            //For each of these items, Set the property specified in SetProperty to the new value provided
+            //each b stands for the item being updated in the SetProperty method
+            //b.Name is the reference to the Name property of the item being updated
+            //item.Name is the new value that will be assigned to the Name property of the item being updated
+            await householdInventory.Items.Where(i => i.Id == id)
+                                          .ExecuteUpdateAsync(i => i.SetProperty(b => b.Name, b => item.Name));
 
-            itemToUpdate.Name = item.Name;
-
-            householdInventory.SaveChanges();
-
-            return Results.Ok(itemToUpdate);
+            return Results.Ok(new ItemDto(Id: id, Name: item.Name));
         });
         
-        app.MapDelete($"{ITEM_ENDPOINT}/{{id}}", (int id, HouseholdInventoryContext householdInventory) =>
+        app.MapDelete($"{ITEM_ENDPOINT}/{{id}}", async (int id, HouseholdInventoryContext householdInventory) =>
         {
-            var item = householdInventory.Items.Find(id);
-            if (item is null) return Results.NotFound();
-
-            householdInventory.Items.Remove(item);
-            householdInventory.SaveChanges();
+            await householdInventory.Items.Where(i => i.Id == id).ExecuteDeleteAsync();
+            
             return Results.NoContent();
         });
 
