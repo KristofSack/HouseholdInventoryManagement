@@ -12,5 +12,6 @@ app.MigrateDb();
 
 app.MapStorageLocationsEndpoints();
 app.MapItemEndpoints();
+app.MapCategoryEndpoints();
 
 app.Run();

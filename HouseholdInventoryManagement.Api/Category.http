@@ -1,0 +1,23 @@
+GET http://localhost:5070/category
+
+### 
+GET http://localhost:5070/category/18
+
+### 
+POST http://localhost:5070/category
+Content-Type: application/json
+
+{
+    "name" : "NieuwCategory 1"
+}
+
+### 
+PUT http://localhost:5070/category/18
+Content-Type: application/json
+
+{
+    "name" : "update category 1"
+}
+
+###
+DELETE http://localhost:5070/category/18
