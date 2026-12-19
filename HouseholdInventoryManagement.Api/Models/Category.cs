@@ -3,7 +3,7 @@ using System.ComponentModel.DataAnnotations;
 namespace HouseholdInventoryManagement.Api.Models;
 
 
-public class ItemCategory
+public class Category
 {
     [Key]
     public int Id { get; set; }

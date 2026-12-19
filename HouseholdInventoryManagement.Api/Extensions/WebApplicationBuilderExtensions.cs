@@ -109,25 +109,25 @@ public static class WebApplicationBuilderExtensions
 
     private static void SeedItemCategories(HouseholdInventoryContext context)
     {
-        if (!context.ItemCategories.Any())
+        if (!context.Categories.Any())
         {
-            context.ItemCategories.AddRange(
-                new ItemCategory { Name = "Dranken" },
-                new ItemCategory { Name = "Droge voeding" },
-                new ItemCategory { Name = "Fruit" },
-                new ItemCategory { Name = "Groenten" },
-                new ItemCategory { Name = "Zuivel" },
-                new ItemCategory { Name = "Vlees" },
-                new ItemCategory { Name = "Vis" },
-                new ItemCategory { Name = "Diepvriesproducten" },
-                new ItemCategory { Name = "Conserven" },
-                new ItemCategory { Name = "Snacks" },
-                new ItemCategory { Name = "Ontbijt" },
-                new ItemCategory { Name = "Kruiden en specerijen" },
-                new ItemCategory { Name = "Oliën en sauzen" },
-                new ItemCategory { Name = "Schoonmaakproducten" },
-                new ItemCategory { Name = "Huishoudartikelen" },
-                new ItemCategory { Name = "Persoonlijke verzorging" }
+            context.Categories.AddRange(
+                new Category { Name = "Dranken" },
+                new Category { Name = "Droge voeding" },
+                new Category { Name = "Fruit" },
+                new Category { Name = "Groenten" },
+                new Category { Name = "Zuivel" },
+                new Category { Name = "Vlees" },
+                new Category { Name = "Vis" },
+                new Category { Name = "Diepvriesproducten" },
+                new Category { Name = "Conserven" },
+                new Category { Name = "Snacks" },
+                new Category { Name = "Ontbijt" },
+                new Category { Name = "Kruiden en specerijen" },
+                new Category { Name = "Oliën en sauzen" },
+                new Category { Name = "Schoonmaakproducten" },
+                new Category { Name = "Huishoudartikelen" },
+                new Category { Name = "Persoonlijke verzorging" }
             );
         }
     }

@@ -12,5 +12,5 @@ public class HouseholdInventoryContext(DbContextOptions<HouseholdInventoryContex
 
     public DbSet<Item> Items => Set<Item>();
 
-    public DbSet<ItemCategory> ItemCategories => Set<ItemCategory>();
+    public DbSet<Category> Categories => Set<Category>();
 }

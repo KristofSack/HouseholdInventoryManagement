@@ -1,8 +1,8 @@
 using System.ComponentModel.DataAnnotations;
 
-namespace HouseholdInventoryManagement.Api.Dtos.ItemCategory;
+namespace HouseholdInventoryManagement.Api.Dtos.Category;
 
-public record ItemCategoryDto(
+public record CategoryDto(
     [Range(1, int.MaxValue, ErrorMessage = "Only positive number allowed")]
     int Id,
 
