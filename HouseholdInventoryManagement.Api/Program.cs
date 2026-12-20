@@ -9,7 +9,7 @@ builder.AddServices();
 var app = builder.Build();
 
 app.MigrateDb();
-
+app.UseCors(); 
 app.MapStorageLocationsEndpoints();
 app.MapItemEndpoints();
 app.MapCategoryEndpoints();

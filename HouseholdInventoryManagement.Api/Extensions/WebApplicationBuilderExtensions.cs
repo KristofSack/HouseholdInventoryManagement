@@ -18,6 +18,21 @@ public static class WebApplicationBuilderExtensions
     /// <param name="builder"></param>
     public static void AddServices (this WebApplicationBuilder builder)
     {
+        //Add CORS for React frontend
+        //Using AddDefaultPolicy ensures that all requests follow this CORS configuration unless a specific named policy is applied.
+        //In the React application, no additional CORS configuration is needed if the default policy is set correctly.
+        builder.Services.AddCors(options =>
+        {
+            options.AddDefaultPolicy(policy =>
+            {
+                policy.WithOrigins("http://192.168.0.227:5075", "http://localhost:5075")
+                      .AllowAnyHeader()
+                      .AllowAnyMethod();
+            });
+        });
+        
+        
+
         //Add validation for the json input
         builder.Services.AddValidation();
         //Add the database context using SQLite
