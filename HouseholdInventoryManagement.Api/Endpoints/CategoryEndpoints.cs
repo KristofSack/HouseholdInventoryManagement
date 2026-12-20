@@ -42,11 +42,7 @@ public static class CategoryEndpoints
         app.MapPut($"{CATEGORY_ENDPOINT}/{{id}}", async (int id, HouseholdInventoryContext householdInventory, SaveCategoryDto updatedCategory) =>
         {
             int count = await householdInventory.Categories.Where(c => c.Id == id).ExecuteUpdateAsync(c => c.SetProperty(c => c.Name, updatedCategory.Name));
-<<<<<<< HEAD
             return (count == 0) ? Results.NotFound() : Results.Ok(new CategoryDto(Id: id, Name: updatedCategory.Name));
-=======
-            return (count == 0) ? Results.NotFound() : Results.Ok(householdInventory.Categories.Find(id));
->>>>>>> 600a530536f048bdea52eadd75f9308398a54d5f0e11c79c2cf02de793b61baf
         });
 
         app.MapDelete($"{CATEGORY_ENDPOINT}/{{id}}", async (int id, HouseholdInventoryContext householdInventory) =>
