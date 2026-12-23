@@ -25,13 +25,13 @@ public static class WebApplicationBuilderExtensions
         {
             options.AddDefaultPolicy(policy =>
             {
-                policy.WithOrigins("http://192.168.0.227:5075", "http://localhost:5075")
+                policy.WithOrigins(/*"http://192.168.0.227:5075", */"http://localhost:5075")
                       .AllowAnyHeader()
                       .AllowAnyMethod();
             });
         });
         
-        
+
 
         //Add validation for the json input
         builder.Services.AddValidation();
