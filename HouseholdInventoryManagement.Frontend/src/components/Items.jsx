@@ -2,32 +2,30 @@ import {useState, useEffect} from 'react';
 import Item from './Item';
 
 const Items = () => {
-  const [items, setItems] = useState([]);
+    const [items, setItems] = useState([]);
   
-    useEffect(() => 
-      { 
-      const fetchItems = async () => 
+    const fetchItems = async () => 
+    {
+      try 
       {
-        try 
-        {
-          console.log('Fetching items...');
-          const result = await fetch('http://localhost:5070/items');
-          const data = await result.json();
-          console.log('Fetched');
-          setItems(data);
-        }
-        catch (error)
-        {
-          console.log('Error while fetching items', error);
-        }
-        
+        console.log('Fetching items...');
+        const result = await fetch('http://localhost:5070/items');
+        const data = await result.json();
+        console.log('Fetched');
+        setItems(data);
       }
-      fetchItems();
-    }, []);
+      catch (error)
+      {
+        console.log('Error while fetching items', error);
+      }
+      
+    }
+
+    useEffect(() => {fetchItems()}, []);
   
     return (
     <div className='grid grid-cols-3'>
-        { items.map((item) => <Item key={item.id} item={item} /> ) }
+        { items.map((item) => <Item key={item.id} item={item} requestFetch={fetchItems} /> ) }
     </div>
   )
 }
