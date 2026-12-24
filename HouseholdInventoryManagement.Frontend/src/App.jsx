@@ -8,6 +8,7 @@ const router = createBrowserRouter(
   createRoutesFromElements(
   <Route path='/' element={<MainLayout/>}>
     <Route path='items' element={<ItemsPage/>}/>
+    <Route path="edit-item/:itemId" element={<EditItemPage />} />
     <Route path='locations' element={<LocationsPage/>}/>
   </Route>
   )
